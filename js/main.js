@@ -49,7 +49,8 @@ const subtitleLocales = {
 	Chinese: 'zh-Hans',
 	TraditionalChinese: 'zh-Hant',
 	Japanese: 'ja',
-	Korean: 'ko'
+	Korean: 'ko',
+	Thai: 'th'
 };
 let isVoicelinePlaying = false;
 
@@ -81,7 +82,8 @@ const AUDIO_DETAIL = [
             Korean: [
                 "정말... 전 그것을 전시하고...",
                 "...나는 그런 일을 할 용기를 가질 것이라고 생각하지 않았다."
-            ]
+            ],
+            Thai: ["ฉันเอามาตั้งโชว์... จริง ๆ ด้วยค่ะ","...ทั้งที่ไม่คิดว่าตัวเองจะกล้าขนาดนั้นเลย"]
         }
     },
     {
@@ -110,7 +112,8 @@ const AUDIO_DETAIL = [
                 "선생님한테 이걸 줘서...",
                 "...Fufu, 이런 상을 받은 적이 없어요.",
                 "감사합니다. 정말 영광입니다."
-            ]
+            ],
+            Thai: ["คุณครูมอบสิ่งนี้... ให้ฉัน...","...ฮึฮึ ไม่เคยได้ยินคำประกาศมอบรางวัลแบบนั้นมาก่อนเลยค่ะ","ขอบคุณมากนะคะ เป็นเกียรติจริง ๆ ที่ได้รับรางวัลแบบนี้"]
         }
     },
     {
@@ -134,7 +137,8 @@ const AUDIO_DETAIL = [
             Korean: [
                 "내가 겪은 모든 투쟁에 대해 자랑할 수 있는 것이 많을 거라고 생각했어요.",
                 "하지만 지금, 저는 너무 감정에 사로잡혀 있습니다. 무슨 일이 일어나고 있는지 잘 모르겠어요."
-            ]
+            ],
+            Thai: ["...นึกว่าจะมีเรื่องให้อวดหรือเล่าความลำบากที่ผ่านมาได้อีกตั้งเยอะซะอีก","แต่ตอนนี้ฉันตื้นตันจน... ไม่รู้จะพูดอะไรแล้วค่ะ"]
         }
     },
     {
@@ -163,7 +167,8 @@ const AUDIO_DETAIL = [
                 "감사합니다, 상사님",
                 "이런 날이 올 줄 상상도 못했어",
                 "내 꿈이 모두 한꺼번에 실현된 것처럼 느껴집니다."
-            ]
+            ],
+            Thai: ["ขอบคุณนะคะ คุณครู","ฉันไม่เคยคิดเลยจริง ๆ ว่าวันแบบนี้จะมาถึง...","เหมือนความฝันทั้งหมดเป็นจริงขึ้นมาพร้อมกัน... รู้สึกแบบนั้นเลยค่ะ"]
         }
     },
     {
@@ -192,7 +197,8 @@ const AUDIO_DETAIL = [
                 "이제부터 영원히...",
                 "그래, 영원히",
                 "좆까!"
-            ]
+            ],
+            Thai: ["จากนี้ไปก็ขอให้เป็นแบบนี้ตลอดไป...","ค่ะ! ตลอดไปเลย...","ฮึฮึ...!"]
         }
     }
 ];
@@ -318,7 +324,7 @@ function playVoiceline() {
 			track.play().catch(finish);
 
 			if (dialogBox) {
-				textbox.textContent = dialog[window.selectedLanguage][index];
+				textbox.textContent = getSubtitleText(dialog, window.selectedLanguage, index);
 				textbox.style.opacity = 1;
 			}
 		},
@@ -494,6 +500,16 @@ function setMouse(event) {
 	return { x: ax - canvas.width * positionX, y: ay - canvas.height * positionY };
 }
 
+function getSubtitleText(dialog, language, index) {
+	let text = dialog?.[language]?.[index];
+	if (text == null && language === 'Thai') {
+		language = 'English';
+		text = dialog?.[language]?.[index];
+	}
+	textbox.lang = subtitleLocales[language];
+	return text ?? "";
+}
+
 function updateSubtitleLanguage() {
 	let language = subtitleLanguagePreference;
 	if (language === 'auto') {
@@ -507,6 +523,8 @@ function updateSubtitleLanguage() {
 			language = 'Japanese';
 		} else if (primary === 'ko' || primary === 'korean' || primary === 'koreana') {
 			language = 'Korean';
+		} else if (primary === 'th' || primary === 'thai') {
+			language = 'Thai';
 		} else {
 			language = 'English';
 		}
@@ -516,7 +534,7 @@ function updateSubtitleLanguage() {
 	window.selectedLanguage = language;
 	textbox.lang = subtitleLocales[language];
 	const clip = currentTracks.at(-1);
-	if (dialogBox && clip) textbox.textContent = clip.dialog[language][clip.index];
+	if (dialogBox && clip) textbox.textContent = getSubtitleText(clip.dialog, language, clip.index);
 }
 
 function init() {
