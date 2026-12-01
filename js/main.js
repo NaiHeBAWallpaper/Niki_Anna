@@ -9,6 +9,65 @@ let renderTimer;
 let loadingResolution;
 let spineData;
 
+// Timing and mix values from the game lobby SpineClip.
+const idleAnimation = {
+	track: 4,
+	minDelay: 60,
+	maxDelay: 90,
+	mixIn: 0,
+	mixOut: 0,
+	blocksInteraction: true
+};
+
+let idleAnimationEnabled = true;
+
+function isIdleAnimationBlocking() {
+	return idleAnimationEnabled && idleAnimation.blocksInteraction && spineData?.idleVariationPlaying;
+}
+
+function updateIdleAnimation(state, skeleton, delta) {
+	const { track, minDelay, maxDelay, mixIn, mixOut } = idleAnimation;
+	const current = state.getCurrent(track);
+	const active = current?.animation.name === 'Idle_01_R' || current?.next?.animation.name === 'Idle_01_R';
+
+	if (!idleAnimationEnabled || state.getCurrent(0)?.animation.name !== 'Idle_01') {
+		if (active) state.setEmptyAnimation(track, mixOut);
+		spineData.idleVariationPlaying = false;
+		spineData.idleVariationWait = undefined;
+		return;
+	}
+
+	if (active) return;
+
+	const randomDelay = () => minDelay + Math.random() * (maxDelay - minDelay);
+	if (spineData.idleVariationPlaying) {
+		spineData.idleVariationPlaying = false;
+		spineData.idleVariationWait = randomDelay();
+		return;
+	}
+
+	if (spineData.idleVariationWait === undefined) {
+		if (!skeleton.data.findAnimation('Idle_01_R')) return;
+		spineData.idleVariationWait = randomDelay();
+	} else {
+		spineData.idleVariationWait -= delta;
+	}
+
+	if (spineData.idleVariationWait > 0) return;
+
+	if (!acceptingClick || isVoicelinePlaying || mouseSelect !== -1) {
+		spineData.idleVariationWait = randomDelay();
+		return;
+	}
+
+	// The game queues one pass on its own track, 0.01 seconds after an empty entry.
+	state.setEmptyAnimation(track, 0);
+	const entry = state.addAnimation(track, 'Idle_01_R', false, 0.01);
+	entry.mixDuration = mixIn;
+	state.addEmptyAnimation(track, mixOut, entry.animationEnd);
+	spineData.idleVariationPlaying = true;
+}
+
 let customScale = 1;
 let positionX = 0;
 let positionY = 0;
@@ -549,6 +608,7 @@ function init() {
 			updateSubtitleLanguage();
 		},
 		applyUserProperties: (props) => {
+			if (props.idleanimation) idleAnimationEnabled = props.idleanimation.value;
 			if (props.schemecolor) {
 				bufferColor = props.schemecolor.value.split(" ");
 			}
@@ -780,7 +840,7 @@ function interactionLoad() {
 	if (!modelMouseHandlersBound) {
 		modelMouseHandlersBound = true;
 		downaction = canvas.addEventListener('mousedown', function (event) {
-			if (isVoicelinePlaying || !acceptingClick) {
+			if (isVoicelinePlaying || !acceptingClick || isIdleAnimationBlocking()) {
 				return;
 			}
 			acceptingClick = false;
@@ -966,6 +1026,7 @@ function render() {
         let state = spineData.state;
         let premultipliedAlpha = spineData.premultipliedAlpha;
         state.update(delta);
+        updateIdleAnimation(state, skeleton, delta);
 		state.apply(skeleton);
 		
 		// 在渲染时检查并隐藏指定的骨骼
