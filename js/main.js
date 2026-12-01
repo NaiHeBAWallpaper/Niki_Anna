@@ -48,7 +48,7 @@ function updateIdleAnimation(state, skeleton, delta) {
 
 	if (spineData.idleVariationWait === undefined) {
 		if (!skeleton.data.findAnimation('Idle_01_R')) return;
-		spineData.idleVariationWait = randomDelay();
+		spineData.idleVariationWait = 45 + Math.random() * 5;
 	} else {
 		spineData.idleVariationWait -= delta;
 	}
@@ -73,7 +73,7 @@ let positionX = 0;
 let positionY = 0;
 let targetFps = 60;
 let bgmfile = './assets/audio/Rewind Again.ogg';
-let bgmvolume = 0;
+let bgmvolume = 0.2;
 let bgm;
 let bufferColor = [0.3, 0.3, 0.3];
 
@@ -114,7 +114,7 @@ const subtitleLocales = {
 let isVoicelinePlaying = false;
 
 const CHARACTER = 'CH0320';
-let modelResolution = '8k';
+let modelResolution = '2k';
 const HAS_A = { eye: false, point: true };
 
 // Subtitles follow the Talk events in each Spine animation.
@@ -279,7 +279,7 @@ const EYE_CLAMP_Y = EYE_CLAMP_X * (9 / 16);
 const EYE_STEP = 10;
 
 let mousePos = { x: 0, y: 0 };
-let volume = 0.5;
+let volume = 0.2;
 let mouseOptions = { voicelines: true, headpatting: true, mousetracking: true, drawHitboxes: false };
 
 // Helper clamp function. Math does not appear to have clamp() in this version.
