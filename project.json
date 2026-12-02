@@ -1,6 +1,6 @@
 {
 	"contentrating": "Everyone",
-	"description": "[h1]Blue Archive | Niki Anna[/h1]\nAn interactive Spine Live2D memorial lobby for Wallpaper Engine.\nBGM: Blue Archive OST Theme 263 (Rewind Again)\n\n[h2]On-screen interactions[/h2]\n[list]\n[*]Optional intro animation\n[*]Head and face patting with cursor eye tracking\n[*]Interactive voice lines with synced animations, independent voice volume, and speech-bubble subtitles\n[*]Toggleable interaction-area overlay to preview clickable regions (accessible under Show Mouse Actions)\n[/list]\n\n[h2]Cursor and click effects[/h2]\n[list]\n[*]Blue Archive pointer cursor and click/drag effects with an optional persistent trail\n[*]Fallback particle click effects with Light, Dark, or Follow System color themes when BA Pointer Style is disabled\n[/list]\n\n[h2]Display, subtitles and localization[/h2]\n[list]\n[*]2K, 4K and 8K model resolution options\n[*]Adjustable scale, X/Y position, and target frame rate (30–144 FPS)\n[*]Toggleable subtitles with adjustable X/Y position and an option to follow the Wallpaper Engine interface language\n[*]Subtitle support for English, Simplified Chinese, Traditional Chinese, Japanese, Korean and Thai\n[*]Wallpaper settings UI localized in English, Simplified Chinese, Traditional Chinese, Japanese, Korean and Thai\n[/list]\n\n[h2]Credits[/h2]\n[list]\n[*]Spine rendering uses [url=https://github.com/EsotericSoftware/spine-runtimes]spine-webgl[/url].\n[*]Model textures were upscaled with [url=https://github.com/nihui/realcugan-ncnn-vulkan]Real-CUGAN[/url].\n[*]Thanks to [url=https://steamcommunity.com/workshop/filedetails/?id=2956165539]Blue Archive Fully Interactive L2D Mini-Collection[/url].\n[/list]\n\n[quote]Blue Archive is a registered trademark of NAT GAMES Co., Ltd., NEXON Korea Corp., and Yostar, Inc.\n This project is not affiliated with, endorsed by, or connected to NAT GAMES Co., Ltd., NEXON Korea Corp., NEXON GAMES Co., Ltd., IODivision, Yostar, Inc., or any of their subsidiaries or affiliates.\n All game assets, content, and materials are copyrighted by their respective owners and are used for informational and educational purposes only.[/quote]",
+	"description": "[h1]Blue Archive | Niki Anna[/h1]\nAn interactive Spine Live2D memorial lobby for Wallpaper Engine.\nBGM: Blue Archive OST Theme 263 (Rewind Again)\n\n[h2]On-screen interactions[/h2]\n[list]\n[*]Optional intro animation\n[*]Head and face patting with cursor eye tracking\n[*]Interactive voice lines with synced animations, independent voice volume, and speech-bubble subtitles\n[*]Toggleable interaction-area overlay to preview clickable regions (accessible under Show Mouse Actions)\n[/list]\n\n[h2]Cursor and click effects[/h2]\n[list]\n[*]BA Mouse Effects on click and drag, with an optional persistent trail\n[/list]\n\n[h2]Display, subtitles and localization[/h2]\n[list]\n[*]2K, 4K and 8K model resolution options\n[*]Adjustable scale, X/Y position, and target frame rate (30–144 FPS)\n[*]Toggleable subtitles with adjustable X/Y position and an option to follow the Wallpaper Engine interface language\n[*]Subtitle support for English, Simplified Chinese, Traditional Chinese, Japanese, Korean and Thai\n[*]Wallpaper settings UI localized in English, Simplified Chinese, Traditional Chinese, Japanese, Korean and Thai\n[/list]\n\n[h2]Credits[/h2]\n[list]\n[*]Spine rendering uses [url=https://github.com/EsotericSoftware/spine-runtimes]spine-webgl[/url].\n[*]Model textures were upscaled with [url=https://github.com/nihui/realcugan-ncnn-vulkan]Real-CUGAN[/url].\n[*]Thanks to [url=https://steamcommunity.com/workshop/filedetails/?id=2956165539]Blue Archive Fully Interactive L2D Mini-Collection[/url].\n[*][url=https://github.com/ZM-Kimu/Blue-Archive-Touch-Effect]Blue Archive Touch Effect[/url] by ZM-Kimu\n[/list]\n\n[quote]Blue Archive is a registered trademark of NAT GAMES Co., Ltd., NEXON Korea Corp., and Yostar, Inc.\n This project is not affiliated with, endorsed by, or connected to NAT GAMES Co., Ltd., NEXON Korea Corp., NEXON GAMES Co., Ltd., IODivision, Yostar, Inc., or any of their subsidiaries or affiliates.\n All game assets, content, and materials are copyrighted by their respective owners and are used for informational and educational purposes only.[/quote]",
 	"file": "index.html",
 	"general": {
 		"properties": {
@@ -213,35 +213,6 @@
 				"type": "slider",
 				"value": 20
 			},
-			"fireworks": {
-				"index": 14,
-				"order": 116,
-				"text": "ui_kei_fireworks",
-				"type": "bool",
-				"value": true
-			},
-			"fireworkstheme": {
-				"condition": "fireworks.value == true && bapointer.value == false",
-				"index": 15,
-				"options": [
-					{
-						"label": "ui_kei_fireworkstheme_light",
-						"value": "light"
-					},
-					{
-						"label": "ui_kei_fireworkstheme_dark",
-						"value": "dark"
-					},
-					{
-						"label": "ui_kei_fireworkstheme_system",
-						"value": "system"
-					}
-				],
-				"order": 117,
-				"text": "ui_kei_fireworkstheme",
-				"type": "combo",
-				"value": "system"
-			},
 			"drawHitboxes": {
 				"condition": "mouseactions.value == true",
 				"index": 16,
@@ -258,7 +229,7 @@
 				"value": true
 			},
 			"bapersistenttrail": {
-				"condition": "fireworks.value == true && bapointer.value == true",
+				"condition": "bapointer.value == true",
 				"index": 18,
 				"order": 120,
 				"text": "ui_kei_bapersistenttrail",
@@ -270,16 +241,11 @@
 			"en-us": {
 				"ui_idle_animation": "Idle Animation",
 				"ui_kei_bapersistenttrail": "BA Pointer Persistent Trail",
-				"ui_kei_bapointer": "BA Pointer Style",
+				"ui_kei_bapointer": "BA Mouse Effects",
 				"ui_kei_bgmvolume": "BGM Volume",
 				"ui_kei_dialogx": "Subtitle X Position (%)",
 				"ui_kei_dialogy": "Subtitle Y Position (%)",
 				"ui_kei_drawhitboxes": "Show Interaction Areas",
-				"ui_kei_fireworks": "Click Effects",
-				"ui_kei_fireworkstheme": "Fireworks Theme",
-				"ui_kei_fireworkstheme_dark": "Dark",
-				"ui_kei_fireworkstheme_light": "Light",
-				"ui_kei_fireworkstheme_system": "Follow System",
 				"ui_kei_headfacepatting": "Head and Face Patting",
 				"ui_kei_introanimation": "Intro Animation",
 				"ui_kei_modelresolution": "Model Resolution",
@@ -307,16 +273,11 @@
 			"zh-chs": {
 				"ui_idle_animation": "待机动画",
 				"ui_kei_bapersistenttrail": "BA 指针常驻尾迹",
-				"ui_kei_bapointer": "BA 指针样式",
+				"ui_kei_bapointer": "BA 鼠标特效",
 				"ui_kei_bgmvolume": "背景音乐音量",
 				"ui_kei_dialogx": "字幕 X 位置 (%)",
 				"ui_kei_dialogy": "字幕 Y 位置 (%)",
 				"ui_kei_drawhitboxes": "显示交互区域",
-				"ui_kei_fireworks": "点击特效",
-				"ui_kei_fireworkstheme": "烟花主题",
-				"ui_kei_fireworkstheme_dark": "深色",
-				"ui_kei_fireworkstheme_light": "浅色",
-				"ui_kei_fireworkstheme_system": "跟随系统",
 				"ui_kei_headfacepatting": "摸头和摸脸",
 				"ui_kei_introanimation": "入场动画",
 				"ui_kei_modelresolution": "模型分辨率",
@@ -344,16 +305,11 @@
 			"ja-jp": {
 				"ui_idle_animation": "待機アニメーション",
 				"ui_kei_bapersistenttrail": "BA ポインターの軌跡を常時表示",
-				"ui_kei_bapointer": "BA ポインタースタイル",
+				"ui_kei_bapointer": "BA マウスエフェクト",
 				"ui_kei_bgmvolume": "BGM 音量",
 				"ui_kei_dialogx": "字幕の横位置 (%)",
 				"ui_kei_dialogy": "字幕の縦位置 (%)",
 				"ui_kei_drawhitboxes": "インタラクション範囲を表示",
-				"ui_kei_fireworks": "クリックエフェクト",
-				"ui_kei_fireworkstheme": "花火エフェクトのテーマ",
-				"ui_kei_fireworkstheme_dark": "ダーク",
-				"ui_kei_fireworkstheme_light": "ライト",
-				"ui_kei_fireworkstheme_system": "システムに合わせる",
 				"ui_kei_headfacepatting": "頭・頬をなでる",
 				"ui_kei_introanimation": "イントロアニメーション",
 				"ui_kei_modelresolution": "モデル解像度",
@@ -381,16 +337,11 @@
 			"zh-cht": {
 				"ui_idle_animation": "待機動畫",
 				"ui_kei_bapersistenttrail": "BA 指標常駐軌跡",
-				"ui_kei_bapointer": "BA 指標樣式",
+				"ui_kei_bapointer": "BA 滑鼠特效",
 				"ui_kei_bgmvolume": "背景音樂音量",
 				"ui_kei_dialogx": "字幕 X 位置 (%)",
 				"ui_kei_dialogy": "字幕 Y 位置 (%)",
 				"ui_kei_drawhitboxes": "顯示互動區域",
-				"ui_kei_fireworks": "點擊特效",
-				"ui_kei_fireworkstheme": "煙火主題",
-				"ui_kei_fireworkstheme_dark": "深色",
-				"ui_kei_fireworkstheme_light": "淺色",
-				"ui_kei_fireworkstheme_system": "跟隨系統",
 				"ui_kei_headfacepatting": "摸頭和摸臉",
 				"ui_kei_introanimation": "進場動畫",
 				"ui_kei_modelresolution": "模型解析度",
@@ -418,16 +369,11 @@
 			"ko-kr": {
 				"ui_idle_animation": "대기 애니메이션",
 				"ui_kei_bapersistenttrail": "BA 포인터 궤적 항상 표시",
-				"ui_kei_bapointer": "BA 포인터 스타일",
+				"ui_kei_bapointer": "BA 마우스 효과",
 				"ui_kei_bgmvolume": "배경 음악 음량",
 				"ui_kei_dialogx": "자막 가로 위치 (%)",
 				"ui_kei_dialogy": "자막 세로 위치 (%)",
 				"ui_kei_drawhitboxes": "상호작용 영역 표시",
-				"ui_kei_fireworks": "클릭 효과",
-				"ui_kei_fireworkstheme": "불꽃 효과 테마",
-				"ui_kei_fireworkstheme_dark": "다크",
-				"ui_kei_fireworkstheme_light": "라이트",
-				"ui_kei_fireworkstheme_system": "시스템 설정 따르기",
 				"ui_kei_headfacepatting": "머리와 볼 쓰다듬기",
 				"ui_kei_introanimation": "인트로 애니메이션",
 				"ui_kei_modelresolution": "모델 해상도",
@@ -455,16 +401,11 @@
 			"th-th": {
 				"ui_idle_animation": "แอนิเมชันขณะพัก",
 				"ui_kei_bapersistenttrail": "แสดงรอยลาก BA Pointer ค้างไว้",
-				"ui_kei_bapointer": "สไตล์ BA Pointer",
+				"ui_kei_bapointer": "เอฟเฟกต์เมาส์ BA",
 				"ui_kei_bgmvolume": "ระดับเสียงเพลงประกอบ",
 				"ui_kei_dialogx": "ตำแหน่งคำบรรยายแนวนอน (%)",
 				"ui_kei_dialogy": "ตำแหน่งคำบรรยายแนวตั้ง (%)",
 				"ui_kei_drawhitboxes": "แสดงพื้นที่โต้ตอบ",
-				"ui_kei_fireworks": "เอฟเฟกต์เมื่อคลิก",
-				"ui_kei_fireworkstheme": "ธีมเอฟเฟกต์พลุ",
-				"ui_kei_fireworkstheme_dark": "มืด",
-				"ui_kei_fireworkstheme_light": "สว่าง",
-				"ui_kei_fireworkstheme_system": "ตามระบบ",
 				"ui_kei_headfacepatting": "ลูบหัวและสัมผัสใบหน้า",
 				"ui_kei_introanimation": "แอนิเมชันเปิดตัว",
 				"ui_kei_modelresolution": "ความละเอียดโมเดล",
