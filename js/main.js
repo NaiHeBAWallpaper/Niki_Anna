@@ -300,15 +300,31 @@ function syncCanvasSize(element, cssWidth, cssHeight, scale) {
 	element.height = Math.max(1, Math.round(cssHeight * scale));
 }
 
-// NOTE: X and Y appears to be inversely related from cursor position to bone adjustment.
-//       This behavior's reason is unknown, but it LOOKS right so leave it alone!
 function trackMouse() {
 	let adjX = (mousePos.x / canvas.width) - 0.5;
 	let adjY = (mousePos.y / canvas.height) - 0.5;
-	TEye.y = TEye.y - (Math.sign(adjX) * EYE_STEP);
-	TEye.x = TEye.x - (Math.sign(adjY) * EYE_STEP);
-	TEye.y = clamp(TEye.y, EPointY - (Math.abs(adjX) * EYE_CLAMP_X), EPointY + (Math.abs(adjX) * EYE_CLAMP_X));
-	TEye.x = clamp(TEye.x, EPointX - (Math.abs(adjY) * EYE_CLAMP_Y), EPointX + (Math.abs(adjY) * EYE_CLAMP_Y));
+	let worldDx = adjX * EYE_CLAMP_X;
+	let worldDy = -adjY * EYE_CLAMP_Y;
+	let parent = TEye.parent;
+	let targetX = EPointX;
+	let targetY = EPointY;
+	if (parent) {
+		let det = parent.a * parent.d - parent.b * parent.c;
+		if (Math.abs(det) > 1e-6) {
+			targetX = EPointX + (parent.d * worldDx - parent.b * worldDy) / det;
+			targetY = EPointY + (-parent.c * worldDx + parent.a * worldDy) / det;
+		}
+	}
+	let dx = targetX - TEye.x;
+	let dy = targetY - TEye.y;
+	let dist = Math.hypot(dx, dy);
+	if (dist <= EYE_STEP) {
+		TEye.x = targetX;
+		TEye.y = targetY;
+	} else {
+		TEye.x += (dx / dist) * EYE_STEP;
+		TEye.y += (dy / dist) * EYE_STEP;
+	}
 }
 
 function untrackMouse() {
