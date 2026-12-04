@@ -1,3 +1,5 @@
+![Niki Anna wallpaper preview](assets/loading.jpg)
+
 # Niki Anna
 
 A Blue Archive web wallpaper for Wallpaper Engine.
